@@ -1,0 +1,34 @@
+This directory contains a trimmed subset of FBGEMM
+(https://github.com/pytorch/FBGEMM), Copyright (c) Meta Platforms, Inc. and
+affiliates, distributed under the BSD 3-Clause license. The full license text
+is in ./LICENSE.
+
+It is not a complete copy of FBGEMM. It was reduced to the transitive
+#include closure of the only two functions Mosaic uses —
+`fbgemm::Bfloat16ToFloat_avx2` and `fbgemm::FloatToBfloat16_avx2`, both from
+`FbgemmBfloat16ConvertAvx2.cc`. Nothing else from the library is compiled or
+linked.
+
+Retained (12 files):
+
+    include/fbgemm/ConvUtils.h
+    include/fbgemm/FbgemmBuild.h
+    include/fbgemm/FbgemmConvert.h
+    include/fbgemm/FbgemmI8Spmdm.h
+    include/fbgemm/FloatConversion.h
+    include/fbgemm/Types.h
+    include/fbgemm/Utils.h
+    include/fbgemm/UtilsAvx2.h
+    src/FbgemmBfloat16ConvertAvx2.cc
+    src/RefImplementations.cc
+    src/RefImplementations.h
+    src/Utils.cc
+
+Everything else in the upstream tree (gtest suites, benchmarks, AVX512 and
+non-x86 kernels, codegen, the Python bindings, and the CUDA backends) was
+removed. Three source files are compiled directly by the extension
+(`FbgemmBfloat16ConvertAvx2.cc`, `Utils.cc`, `RefImplementations.cc`); the rest
+are headers reached through #include.
+
+The files themselves are byte-for-byte upstream; see the upstream repository
+for the corresponding revision.
