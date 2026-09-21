@@ -56,6 +56,19 @@ Unified configuration for model, attention, and sparse execution:
 
 The compute dtype is fixed to `torch.bfloat16`.
 
+## Quick Start
+
+```bash
+git clone https://github.com/Heappp/Mosaic.git
+cd Mosaic
+
+conda create -yn mosaic python=3.10
+conda activate mosaic
+conda install -y -c conda-forge cuda-nvcc=12.8 cuda-cudart-dev=12.8
+
+bash install.sh
+```
+
 ## Predictor
 
 For each target model we train a dedicated predictor. The full pipeline —
@@ -71,19 +84,6 @@ To train a predictor for another metadata method or model, run:
 cd predict
 bash run_loop.sh Llama-3.1-8B-Instruct mean meta-llama/Llama-3.1-8B-Instruct
 bash run_loop.sh Qwen2.5-7B-Instruct infllm Qwen/Qwen2.5-7B-Instruct
-```
-
-## Quick Start
-
-```bash
-git clone https://github.com/Heappp/Mosaic.git
-cd Mosaic
-
-conda create -yn mosaic python=3.10
-conda activate mosaic
-conda install -y -c conda-forge cuda-nvcc=12.8 cuda-cudart-dev=12.8
-
-bash install.sh
 ```
 
 ## Efficiency Evaluation
